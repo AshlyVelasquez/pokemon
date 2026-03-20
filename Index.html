@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PokeApi Demo</title>
+<style>
+    body {
+        font-family: Arial, sans-serif; 
+        text-align: center;
+        background: #f5f5f5;
+    }
+    h1 {
+        color:#ef5350;  
+    }
+    .container {
+        margin-top: 20px;
+    }
+    input{
+        padding: 10px;
+        width: 200px;
+    }
+    button{
+        padding: 10px 15px;
+        background:#ef5350;
+        color: white;
+        border: none;
+        cursor:pointer;
+    }
+    .card {
+        margin-top: 20px;
+        padding: 20px;
+        background: white;
+        display:inline-block ;
+        border-radius: 10px;
+        box-shadow: 0 0 10px;
+        box-shadow: 0 0 10px rgba(0,0,0,0);
+    }
+    img {
+        width: 150px;
+    }
+  </style>
+   <!-- En este espacio esta todo el diseño que va a tener la pagina es decir el color el tamaño y el centrado-->
+</head>
+<body>
+<h1>Buscar pokemon</h1>
+    <div class="container"></div>
+    <script>
+async  function buscarPokemon() {
+const nombre=document.getElementById('pokemonName').value.toLowerCase();
+const url =`https://pokeapi.con/api/v2/pokemon/${nombre}`; // en este espacio va el url de la api es decir para interactuar en esta misma pagina
+try{
+    const response = await fetch(url);
+    if (!response.ok) {
+          throw new Error('PokÃ©mon no encontrado');
+        }
+// aqui tirara un error si algun pokemon no es encontrado
+        const data = await response.json();
+
+        mostrarPokemon(data);
+      } catch (error) {
+        document.getElementById('resultado').innerHTML = `<p>${error.message}</p>`;
+      }
+    } // tirara mensajes de error
+
+    function mostrarPokemon(pokemon) {
+      const resultado = document.getElementById('resultado');
+
+      resultado.innerHTML = `
+        <div class="card">
+          <h2>${pokemon.name.toUpperCase()}</h2>
+          <img src="${pokemon.sprites.front_default}" alt="${pokemon.name}">
+          <p><strong>ID:</strong> ${pokemon.id}</p>
+          <p><strong>Altura:</strong> ${pokemon.height}</p>
+          <p><strong>Peso:</strong> ${pokemon.weight}</p>
+          <p><strong>Tipo:</strong> ${pokemon.types.map(t => t.type.name).join(', ')}</p>
+        </div>
+      `;
+    }
+  // dara las descripciones de los pokemones y las cartas
+
+    </script>
+</body>
+</html>
